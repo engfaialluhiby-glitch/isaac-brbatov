@@ -491,7 +491,8 @@ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 
 /* audio */
 const mus=[new Audio(A+'music.mp3'),new Audio(A+'music.mp3')];mus.forEach(m=>{m.preload='auto';m.volume=0});let mi=0,muted=false,duck=1;
-function musTick(dt){const a=mus[mi],b=mus[1-mi];if(a.duration&&a.currentTime>a.duration-3&&b.paused){b.currentTime=0;b.volume=0;b.play().catch(()=>{});mi=1-mi}const A1=mus[mi],B1=mus[1-mi];const tg=muted?0:.6*duck;A1.volume=THREE.MathUtils.clamp(A1.volume+(tg-A1.volume)*Math.min(1,dt*1.5),0,1);if(!B1.paused){B1.volume=Math.max(0,B1.volume-dt*.35);if(B1.volume<=.001)B1.pause()}}
+mus[0].loop=true;let musT=0;function musTick(dt){const a=mus[0];const tg=muted?0:.6*duck;a.volume=THREE.MathUtils.clamp(a.volume+(tg-a.volume)*Math.min(1,dt*1.5),0,1);musT+=dt;if(started&&a.paused&&musT>1){musT=0;a.play().catch(()=>{})}}
+addEventListener('pointerdown',()=>{if(started&&mus[0].paused)mus[0].play().catch(()=>{})});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&started)mus[0].play().catch(()=>{})});
 $('mute').onclick=()=>{muted=!muted;$('w').style.opacity=muted?0:1;vids.forEach(v=>v.e.muted=muted)};
 let curMom=null;
 function playMom(it){curMom=it;if(it.vid){const e=it.vid.e;e.preload='auto';e.currentTime=0;e.muted=muted;e.play().then(()=>{it.mat.uniforms.map.value=it.vid.vt;it.mat.uniforms.dec.value=1}).catch(()=>{e.muted=true;e.play().then(()=>{it.mat.uniforms.map.value=it.vid.vt;it.mat.uniforms.dec.value=1}).catch(()=>{})});duck=.1;e.onended=()=>{if(auto&&curMom===it)go(cur+1)}}}
