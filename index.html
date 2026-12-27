@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>متحف ريد</title>
+<meta name="description" content="متحف ريد · إيزاك برباتوف">
+<meta property="og:type" content="website">
+<meta property="og:title" content="متحف ريد">
+<meta property="og:description" content="إيزاك برباتوف">
+<meta property="og:url" content="https://engfaialluhiby-glitch.github.io/isaac-brbatov/">
+<meta property="og:image" content="https://engfaialluhiby-glitch.github.io/isaac-brbatov/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="متحف ريد">
+<meta name="twitter:description" content="إيزاك برباتوف">
+<meta name="twitter:image" content="https://engfaialluhiby-glitch.github.io/isaac-brbatov/og.jpg">
 <style>
 @font-face{font-family:Fatimah;src:url(a/f/fatimah.woff2) format('woff2');font-display:block}
 @font-face{font-family:Mikhak;src:url(a/f/mikhak-medium.woff2) format('woff2');font-weight:500;font-display:block}
@@ -122,7 +134,7 @@ const MO=[["v1",1.7778],["v2",1.4907],["v3",1.7778],["v4",1.7778],["v5",1.7778],
 /* ---------- renderer ---------- */
 const cv=document.getElementById('c');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
-const MOB=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)||innerWidth<800;R.setPixelRatio(MOB?Math.min(devicePixelRatio,1.25):Math.min(devicePixelRatio,1.6));R.setSize(innerWidth,innerHeight);
+const MOB=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)||innerWidth<800;R.setPixelRatio(MOB?1:Math.min(devicePixelRatio,1.6));R.setSize(innerWidth,innerHeight);
 R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.95;
 const S=new THREE.Scene();
 const pm=new THREE.PMREMGenerator(R);const envTex=pm.fromScene(new RoomEnvironment(),.04).texture;S.environment=envTex;
@@ -424,12 +436,12 @@ const OUT=[];[['L',S1,''],['far',S2,''],['R',S3,'']].forEach(([wk,list,sub])=>{c
 const gl=toI(GA);const PH=[];[['L',0],['L',1],['R',0],['R',1]].forEach(([wk,i],bi)=>{const r=ROOMS.ph;const seg=(r.D-1.4)/2;const c0=-r.D/2+.7+i*seg,c1=c0+seg;const items=gl.slice(bi*6,bi*6+6);if(!items.length)return;PH.push(hangBay(r,wk,c0,c1,items,phMake,3.45,2.3))});
 {const r=ROOMS.ph;const extra=gl.slice(24);if(extra.length){const w=r.walls.far;extra.forEach((it,i)=>{let ww=2.4,hh=ww/it.ar;if(hh>1.9){hh=1.9;ww=hh*it.ar}const g=phMake(it,ww,hh);g.position.set(i?4.1:-4.1,3.45,.06);w.add(g)})}}
 // moments
-const vids=MO.map(([v,ar])=>{const e=document.createElement('video');e.src=A+v+'.mp4';e.playsInline=true;e.setAttribute('playsinline','');e.preload='metadata';e.crossOrigin='anonymous';return {e,ar,v}});
+const vids=MO.map(([v,ar])=>{const e=document.createElement('video');e.src=A+v+(MOB?'_m':'')+'.mp4';e.playsInline=true;e.setAttribute('playsinline','');e.preload='metadata';e.crossOrigin='anonymous';return {e,ar,v}});
 const grayMat=map=>new THREE.ShaderMaterial({uniforms:{map:{value:map},sat:{value:0},br:{value:.45},dec:{value:0}},toneMapped:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D map;uniform float sat,br,dec;varying vec2 u;void main(){vec3 c=texture2D(map,u).rgb;c=mix(c,pow(c,vec3(2.2)),dec);float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l)*vec3(1.,.96,.92),c,sat)*br;gl_FragColor=vec4(c,1.);}'});
 const playT=cvt(256,256,(g,w,h)=>{g.fillStyle='rgba(8,6,6,.55)';g.beginPath();g.arc(128,128,120,0,7);g.fill();g.strokeStyle='rgba(230,210,170,.9)';g.lineWidth=6;g.stroke();g.fillStyle='#efe3c8';g.beginPath();g.moveTo(100,78);g.lineTo(186,128);g.lineTo(100,178);g.closePath();g.fill()});
 const MOM=[];
 {const r=ROOMS.mo;const list=[...vids.map(x=>({vid:x,ar:x.ar})),{photo:'mp1.jpg',ar:.9473}];const L=list.filter((x,i)=>i%2==0),Rl=list.filter((x,i)=>i%2==1);
- [[ 'L',L],['R',Rl]].forEach(([wk,arr])=>{const w=r.walls[wk];const n=arr.length,seg=(r.D-1.2)/n;arr.forEach((it,i)=>{const cx=-r.D/2+.6+seg*(i+.5);let ww=Math.min(seg-.7,3.4),hh=ww/it.ar;if(hh>2.4){hh=2.4;ww=hh*it.ar}let map;if(it.vid){map=tex(A+it.vid.v+'p.jpg');it.vid.vt=new THREE.VideoTexture(it.vid.e);it.vid.vt.colorSpace=THREE.SRGBColorSpace}else map=tex(A+it.photo);it.mat=grayMat(map);const g=frame(ww,hh,null,{mat:it.mat,b:.16});g.position.set(cx,3.3,.06);w.add(g);if(it.vid){const pl=new THREE.Mesh(new THREE.PlaneGeometry(.9,.9),new THREE.MeshBasicMaterial({map:playT,transparent:true,depthWrite:false,toneMapped:false}));pl.position.z=.05;g.add(pl);it.play=pl;const tg=new THREE.Mesh(new THREE.PlaneGeometry(.95,.17),new THREE.MeshBasicMaterial({map:plateTex('مقطع',{font:'500 80px Mikhak'}),toneMapped:false}));tg.position.set(0,-hh/2-.38,.02);g.add(tg)}g.userData.pic.userData.lb=it.vid?{video:A+it.vid.v+'.mp4'}:{src:A+it.photo};clickables.push(g.userData.pic);MOM.push({it,g,wall:w,cx,ww,hh,wk})})})}
+ [[ 'L',L],['R',Rl]].forEach(([wk,arr])=>{const w=r.walls[wk];const n=arr.length,seg=(r.D-1.2)/n;arr.forEach((it,i)=>{const cx=-r.D/2+.6+seg*(i+.5);let ww=Math.min(seg-.7,3.4),hh=ww/it.ar;if(hh>2.4){hh=2.4;ww=hh*it.ar}let map;if(it.vid){map=tex(A+it.vid.v+'p.jpg');it.vid.vt=new THREE.VideoTexture(it.vid.e);it.vid.vt.colorSpace=THREE.SRGBColorSpace}else map=tex(A+it.photo);it.mat=grayMat(map);const g=frame(ww,hh,null,{mat:it.mat,b:.16});g.position.set(cx,3.3,.06);w.add(g);if(it.vid){const pl=new THREE.Mesh(new THREE.PlaneGeometry(.9,.9),new THREE.MeshBasicMaterial({map:playT,transparent:true,depthWrite:false,toneMapped:false}));pl.position.z=.05;g.add(pl);it.play=pl;const tg=new THREE.Mesh(new THREE.PlaneGeometry(.95,.17),new THREE.MeshBasicMaterial({map:plateTex('مقطع',{font:'500 80px Mikhak'}),toneMapped:false}));tg.position.set(0,-hh/2-.38,.02);g.add(tg)}g.userData.pic.userData.lb=it.vid?{video:A+it.vid.v+(MOB?'_m':'')+'.mp4'}:{src:A+it.photo};clickables.push(g.userData.pic);MOM.push({it,g,wall:w,cx,ww,hh,wk})})})}
 // finale
 {const r=ROOMS.fin;const w=r.walls.far;const ww=10,hh=ww/2.2309;const g=frame(ww,hh,tex(A+'final.jpg'),{b:.24,nl:1});g.position.set(0,3.6,.06);w.add(g);g.userData.pic.userData.lb={src:A+'final.jpg'};clickables.push(g.userData.pic);
  const cr=new THREE.Mesh(new THREE.PlaneGeometry(4.4,.52),new THREE.MeshBasicMaterial({map:plateTex('في | @engfai__   ·   هانا | @hana_2004Y',{w:1800,h:210,font:'500 74px Mikhak'}),toneMapped:false}));cr.position.set(0,.85,.06);w.add(cr);
@@ -495,7 +507,7 @@ mus[0].loop=true;let musT=0;function musTick(dt){const a=mus[0];const tg=muted?0
 addEventListener('pointerdown',()=>{if(started&&mus[0].paused)mus[0].play().catch(()=>{})});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&started)mus[0].play().catch(()=>{})});
 $('mute').onclick=()=>{muted=!muted;$('w').style.opacity=muted?0:1;vids.forEach(v=>v.e.muted=muted)};
 let curMom=null;
-function playMom(it){curMom=it;if(it.vid){const e=it.vid.e;e.preload='auto';e.currentTime=0;e.muted=muted;e.play().then(()=>{it.mat.uniforms.map.value=it.vid.vt;it.mat.uniforms.dec.value=1}).catch(()=>{e.muted=true;e.play().then(()=>{it.mat.uniforms.map.value=it.vid.vt;it.mat.uniforms.dec.value=1}).catch(()=>{})});duck=.1;e.onended=()=>{if(auto&&curMom===it)go(cur+1)}}}
+function playMom(it){curMom=it;const ni=MOM.findIndex(m=>m.it===it);const nx=T[cur+1]&&T[cur+1].mom;if(nx&&nx.vid)nx.vid.e.preload='auto';if(it.vid){const e=it.vid.e;e.preload='auto';e.currentTime=0;e.muted=muted;e.play().then(()=>{it.mat.uniforms.map.value=it.vid.vt;it.mat.uniforms.dec.value=1}).catch(()=>{e.muted=true;e.play().then(()=>{it.mat.uniforms.map.value=it.vid.vt;it.mat.uniforms.dec.value=1}).catch(()=>{})});duck=.1;e.onended=()=>{if(auto&&curMom===it)go(cur+1)}}}
 function stopMom(it){if(it.vid){it.vid.e.pause();it.vid.e.onended=null}duck=1;curMom=null}
 
 $('enter').onclick=()=>{if(started)return;started=true;$('intro').classList.add('off');ui.classList.add('on');mus[0].play().catch(()=>{});go(1)};
